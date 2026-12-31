@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10151f">
-  <title>LocalBridge — Share files directly</title>
+  <title>LocalBridge — Direct File Sharing</title>
 
   <style>
     * {
@@ -19,66 +19,88 @@
       background: #10151f;
       color: #edf2f7;
       line-height: 1.7;
-      min-height: 100vh;
     }
 
     .container {
-      width: min(860px, calc(100% - 40px));
-      margin: 0 auto;
+      width: min(880px, calc(100% - 40px));
+      margin: auto;
     }
 
     header {
-      padding: 27px 0;
-      border-bottom: 1px solid #252e3d;
+      border-bottom: 1px solid #273243;
+      padding: 20px 0;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
+      font-weight: 750;
     }
 
     .brand-icon {
-      width: 35px;
-      height: 35px;
       display: grid;
       place-items: center;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: #173c49;
-      color: #54d6df;
-      font-size: 19px;
+      color: #55d5df;
+      font-size: 21px;
+    }
+
+    .download {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #55d5df;
+      color: #10151f;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      transition: background .2s, transform .2s;
+    }
+
+    .download:hover {
+      background: #80e8ef;
+      transform: translateY(-2px);
     }
 
     main {
-      padding: 85px 0 90px;
+      padding: 75px 0 85px;
     }
 
     .intro {
-      margin-bottom: 65px;
+      margin-bottom: 42px;
     }
 
     .eyebrow {
       color: #55d5df;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 750;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 17px;
+      margin-bottom: 16px;
     }
 
     h1 {
-      max-width: 700px;
-      font-size: clamp(38px, 7vw, 61px);
-      line-height: 1.1;
-      letter-spacing: -2.5px;
-      margin-bottom: 23px;
+      max-width: 720px;
+      font-size: clamp(38px, 7vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
     }
 
     .intro p {
-      max-width: 650px;
+      max-width: 680px;
       color: #aab6c6;
       font-size: 17px;
     }
@@ -89,79 +111,101 @@
     }
 
     .info-card {
-      padding: 27px 30px;
+      padding: 28px 30px;
       background: #171f2c;
       border: 1px solid #293546;
-      border-radius: 15px;
+      border-radius: 14px;
     }
 
     h2 {
       font-size: 21px;
-      letter-spacing: -0.5px;
+      letter-spacing: -.4px;
       margin-bottom: 12px;
-      color: #f3f7fb;
     }
 
-    .info-card p {
+    .info-card > p {
       color: #aab6c6;
       font-size: 15px;
     }
 
-    .info-card p + p {
+    .info-card > p + p {
       margin-top: 12px;
     }
 
     .step {
       display: flex;
       align-items: flex-start;
-      gap: 17px;
-      margin-top: 20px;
+      gap: 16px;
+      margin-top: 23px;
     }
 
     .number {
-      flex: 0 0 31px;
-      height: 31px;
+      flex: 0 0 32px;
+      height: 32px;
       display: grid;
       place-items: center;
       border-radius: 9px;
       background: #173c49;
       color: #55d5df;
+      font-weight: 750;
       font-size: 14px;
-      font-weight: 700;
     }
 
     .step h3 {
       font-size: 15px;
-      margin-bottom: 3px;
-      color: #eaf1f8;
+      margin-bottom: 4px;
     }
 
     .step p {
-      font-size: 14px;
       color: #aab6c6;
+      font-size: 14px;
     }
 
     .note {
-      margin-top: 22px;
+      margin-top: 23px;
       padding: 15px 18px;
       border-left: 3px solid #55d5df;
       background: #142630;
-      border-radius: 0 9px 9px 0;
-      color: #b8d5dc;
+      border-radius: 0 8px 8px 0;
+      color: #bdd9df;
       font-size: 14px;
     }
 
+    .download-card {
+      text-align: center;
+      padding: 35px 25px;
+      background: linear-gradient(135deg, #17313e, #20223b);
+      border: 1px solid #31505d;
+      border-radius: 14px;
+    }
+
+    .download-card h2 {
+      font-size: 25px;
+      margin-bottom: 9px;
+    }
+
+    .download-card p {
+      color: #b7c5d3;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
     footer {
-      border-top: 1px solid #252e3d;
+      border-top: 1px solid #273243;
       padding: 23px 0;
       color: #718096;
       font-size: 13px;
       text-align: center;
     }
 
+    a:focus-visible {
+      outline: 2px solid #55d5df;
+      outline-offset: 4px;
+    }
+
     @media (max-width: 600px) {
       main {
-        padding: 58px 0 65px;
+        padding: 55px 0 65px;
       }
 
       .info-card {
@@ -169,7 +213,12 @@
       }
 
       h1 {
-        letter-spacing: -1.5px;
+        letter-spacing: -1.3px;
+      }
+
+      .download {
+        padding: 9px 12px;
+        font-size: 12px;
       }
     }
   </style>
@@ -177,22 +226,34 @@
 
 <body>
   <header>
-    <div class="container">
+    <div class="container header-content">
       <div class="brand">
         <div class="brand-icon">↔</div>
         <span>LocalBridge</span>
       </div>
+
+      <a
+        class="download"
+        href="https://github.com/joafine-sudo/LocalBridge/releases/tag/localbridge"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Download LocalBridge
+      </a>
     </div>
   </header>
 
   <main class="container">
     <div class="intro">
-      <div class="eyebrow">Direct file sharing</div>
-      <h1>Share files across your network.</h1>
+      <div class="eyebrow">Direct network file sharing</div>
+
+      <h1>Your files, shared directly between computers.</h1>
+
       <p>
-        LocalBridge is a desktop application that lets you share files
-        directly between computers connected to the same local or virtual
-        network. It does not require cloud storage or an online account.
+        LocalBridge is a desktop application that allows you to share files
+        between computers connected to the same reachable network. It works
+        over local networks and compatible virtual networks, without relying
+        on cloud storage or requiring an online account.
       </p>
     </div>
 
@@ -200,32 +261,39 @@
 
       <div class="info-card">
         <h2>What is LocalBridge?</h2>
+
         <p>
-          LocalBridge makes file sharing between connected computers simple.
-          You select a file, start sharing it, and other computers that can
-          reach your device through the network can access it.
+          LocalBridge allows one computer to make a file available to other
+          computers through a network connection. Once sharing starts, the
+          application provides an address that connected devices can use
+          to access the file.
         </p>
+
         <p>
-          The application works over local networks and compatible virtual
-          networks. The computers must be able to communicate with each other
-          for file sharing to work.
+          LocalBridge does not create a network or connect computers by
+          itself. The computers must already be connected to a network
+          that allows them to communicate.
         </p>
       </div>
 
       <div class="info-card">
-        <h2>How to create a virtual or public network</h2>
+        <h2>How to set up a network</h2>
+
         <p>
-          To connect computers that are not on the same local Wi-Fi or LAN,
-          you need a network that allows them to communicate.
+          If all computers are connected to the same local Wi-Fi or LAN,
+          you can use that network. If the computers are in different
+          locations, you need a virtual private network (VPN) application
+          to connect them.
         </p>
 
         <div class="step">
           <div class="number">1</div>
           <div>
-            <h3>Choose a network solution</h3>
+            <h3>Install a virtual networking application</h3>
             <p>
-              Install a virtual networking application or configure a network
-              that connects the computers you want to use.
+              Choose a network solution such as Radmin VPN, Hamachi or
+              ZeroTier. Install it on every computer that needs to
+              participate in the file-sharing network.
             </p>
           </div>
         </div>
@@ -233,10 +301,11 @@
         <div class="step">
           <div class="number">2</div>
           <div>
-            <h3>Create or join a network</h3>
+            <h3>Create a virtual network</h3>
             <p>
-              Create a network and invite the other participants, or join an
-              existing network using its connection details.
+              Use the chosen networking application's instructions to
+              create a network. Configure its access settings and invite
+              or authorize the other computers.
             </p>
           </div>
         </div>
@@ -244,10 +313,11 @@
         <div class="step">
           <div class="number">3</div>
           <div>
-            <h3>Connect all computers</h3>
+            <h3>Connect the other computers</h3>
             <p>
-              Make sure every computer is connected to the same network and
-              that the devices are allowed to communicate with each other.
+              On each computer, join the same virtual network using the
+              required network details. Make sure all devices appear
+              connected and can communicate with one another.
             </p>
           </div>
         </div>
@@ -255,34 +325,50 @@
         <div class="step">
           <div class="number">4</div>
           <div>
-            <h3>Open LocalBridge</h3>
+            <h3>Start LocalBridge</h3>
             <p>
-              Start LocalBridge on the computer that will share the file.
-              Other connected computers can then access the shared file
-              through the address provided by the application.
+              Open LocalBridge on the computer that will share the file.
+              Select the file and start the sharing process. The
+              application will provide an address for other connected
+              computers to access it.
             </p>
           </div>
         </div>
 
         <div class="note">
-          LocalBridge does not create virtual or public networks. It uses
-          an existing network connection between computers.
+          Important: Installing a VPN application is not enough.
+          Every participating computer must join the same virtual network,
+          and the network must allow communication between those devices.
         </div>
       </div>
 
       <div class="info-card">
-        <h2>How to stop sharing</h2>
+        <h2>How to access shared files</h2>
+
         <p>
-          When you no longer want other computers to access a file, stop
-          the active sharing session in LocalBridge.
+          Once a file is being shared, the other computers can use the
+          address provided by LocalBridge in their web browser.
+          They must be connected to the same reachable network as the
+          computer hosting the file.
         </p>
+
+        <p>
+          The computer sharing the file must remain online, LocalBridge
+          must remain running, and the sharing session must stay active
+          while other devices need access.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2>How to stop sharing</h2>
 
         <div class="step">
           <div class="number">1</div>
           <div>
             <h3>Open LocalBridge</h3>
             <p>
-              Return to the application on the computer sharing the file.
+              Return to LocalBridge on the computer currently sharing
+              the file.
             </p>
           </div>
         </div>
@@ -292,8 +378,8 @@
           <div>
             <h3>Stop the sharing session</h3>
             <p>
-              Use the application's stop-sharing control to end access
-              to the shared file.
+              Use the stop-sharing control in the application to end
+              access to the shared file.
             </p>
           </div>
         </div>
@@ -301,18 +387,35 @@
         <div class="step">
           <div class="number">3</div>
           <div>
-            <h3>Disconnect from the network if needed</h3>
+            <h3>Disconnect from the virtual network if desired</h3>
             <p>
-              If you also want to leave the virtual network, disconnect
-              using the network application's own controls.
+              If you no longer need the virtual network, disconnect
+              through the networking application you used to create it.
             </p>
           </div>
         </div>
 
         <div class="note">
-          Stopping file sharing and disconnecting from a virtual network
-          are separate actions.
+          Stopping LocalBridge sharing does not automatically disconnect
+          your computer from Radmin VPN, Hamachi, ZeroTier or another
+          networking service. These are separate actions.
         </div>
+      </div>
+
+      <div class="download-card">
+        <h2>Ready to share?</h2>
+        <p>
+          Download LocalBridge and start sharing files across your network.
+        </p>
+
+        <a
+          class="download"
+          href="https://github.com/joafine-sudo/LocalBridge/releases/tag/localbridge"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download LocalBridge
+        </a>
       </div>
 
     </div>
