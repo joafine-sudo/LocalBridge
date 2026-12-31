@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LocalBridge.MainWindow"
+        Width="780" Height="610"
+        MinWidth="780" MaxWidth="780" MinHeight="610" MaxHeight="610"
+        CanResize="False"
+        SizeToContent="Manual"
+        WindowStartupLocation="CenterScreen"
+        Title="LocalBridge">
+  <Grid RowDefinitions="Auto,*" Margin="28">
+    <StackPanel Spacing="5">
+      <TextBlock Text="LocalBridge" FontSize="32" FontWeight="Bold"/>
+      <TextBlock Text="Simple, private file sharing on your local network" Opacity="0.7"/>
+    </StackPanel>
+    <Border Grid.Row="1" Margin="0,24,0,0" Padding="24" CornerRadius="14"
+            BorderBrush="{DynamicResource ThemeBorderLowBrush}" BorderThickness="1">
+      <StackPanel Spacing="18">
+        <StackPanel Spacing="5">
+          <TextBlock Text="Drop File" FontSize="22" FontWeight="SemiBold"/>
+          <TextBlock Text="Choose a file and share it with devices connected to the same local network."
+                     TextWrapping="Wrap" Opacity="0.75"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Content="Choose file" Click="ChooseFile_Click"/>
+          <Button Name="StopFileButton" Content="Stop sharing" Click="StopFile_Click" IsEnabled="False"/>
+        </StackPanel>
+        <Border Padding="16" CornerRadius="10" Background="#10007ACC">
+          <StackPanel Spacing="8">
+            <TextBlock Text="Selected file" FontWeight="SemiBold"/>
+            <TextBlock Name="SelectedFileText" Text="No file selected" TextWrapping="Wrap"/>
+            <TextBlock Name="FileSizeText" Text="" Opacity="0.7"/>
+          </StackPanel>
+        </Border>
+        <Border Padding="16" CornerRadius="10" Background="#10007ACC">
+          <StackPanel Spacing="8">
+            <TextBlock Text="Your local sharing link" FontWeight="SemiBold"/>
+            <TextBlock Name="FileUrlText" Text="Choose a file to create a link." TextWrapping="Wrap"/>
+            <Button Name="CopyFileUrlButton" Content="Copy link" Click="CopyFileUrl_Click"
+                    IsEnabled="False" HorizontalAlignment="Left"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Name="FileStatusText"
+                   Text="Your file stays on this computer. Keep LocalBridge open while someone downloads it."
+                   TextWrapping="Wrap" Opacity="0.7"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>
