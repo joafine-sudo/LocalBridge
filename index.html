@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>LocalBridge — share files over any shared network</title>
-<meta name="claude:search" content="LocalBridge landing page: a dark, network-themed site explaining a desktop app that shares files over any network its users are connected to together, including virtual networks created by remote-access tools like AnyDesk or VPN mesh tools. Shows how it works in steps, lists features including a per-file Stop sharing control, and links to the GitHub release download and source code. Resembles an open-source developer tool homepage.">
+<meta name="claude:search" content="LocalBridge site: a permanently dark, network-themed multi-page app for a desktop tool that shares files over any network its users are connected to, including virtual networks created by remote-access tools like AnyDesk. Has separate Home, How it works and Features sections reached by tabs, a four-computer chain diagram, and links to Discord, donations, GitHub release download and source code. Resembles an open-source developer tool homepage.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2214%22>🔗</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,23 +13,7 @@
   :root{
     --bg:#0b1220; --bg-raised:#111b2e; --ink:#e9edf4; --ink-dim:#9aa7bd;
     --line:#223050; --signal:#5eead4; --signal-dim:#1f3b38; --danger:#f87171; --danger-dim:#3b1f22;
-    color-scheme: dark;
-  }
-  :root:not([data-theme="dark"]){
-    --bg:#f6f7fb; --bg-raised:#ffffff; --ink:#101826; --ink-dim:#56627a;
-    --line:#dde3ee; --signal:#0f9c8c; --signal-dim:#e3f8f4; --danger:#d6453d; --danger-dim:#fbe9e8;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]):not([data-theme="light"]){
-      --bg:#f6f7fb; --bg-raised:#ffffff; --ink:#101826; --ink-dim:#56627a;
-      --line:#dde3ee; --signal:#0f9c8c; --signal-dim:#e3f8f4; --danger:#d6453d; --danger-dim:#fbe9e8;
-      color-scheme: light;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#0b1220; --bg-raised:#111b2e; --ink:#e9edf4; --ink-dim:#9aa7bd;
-    --line:#223050; --signal:#5eead4; --signal-dim:#1f3b38; --danger:#f87171; --danger-dim:#3b1f22;
+    --discord:#5865f2; --discord-dim:#1b1f3b; --paypal:#ffc439; --paypal-dim:#3a2f10;
     color-scheme: dark;
   }
   *{box-sizing:border-box}
@@ -40,32 +24,45 @@
     padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
     -webkit-font-smoothing:antialiased;
   }
+  body::before{
+    content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
+    z-index:10; background:color-mix(in srgb, var(--bg) 82%, transparent);
+  }
   a{color:inherit}
   .wrap{max-width:980px; margin:0 auto; padding:0 24px}
 
   header{
-    position:sticky; top:0; z-index:5; backdrop-filter:blur(10px);
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:5; backdrop-filter:blur(10px);
     background:color-mix(in srgb, var(--bg) 82%, transparent);
     border-bottom:1px solid var(--line);
   }
-  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0}
-  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; text-decoration:none}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0; gap:16px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; text-decoration:none; flex-shrink:0}
   .dot{width:9px; height:9px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 4px var(--signal-dim)}
-  .navlinks{display:flex; gap:28px; font-size:15px}
-  .navlinks a{text-decoration:none; color:var(--ink-dim)}
+  .navlinks{display:flex; gap:24px; font-size:15px; flex-wrap:wrap; align-items:center}
+  .navlinks a{text-decoration:none; color:var(--ink-dim); padding-bottom:4px; border-bottom:2px solid transparent}
   .navlinks a:hover{color:var(--ink)}
+  .navlinks a.active{color:var(--ink); border-bottom-color:var(--signal)}
+  .navlinks a.discord{color:var(--discord)}
+  .navlinks a.donate{color:var(--paypal)}
 
-  .hero{padding:88px 0 64px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center}
+  main{min-height:60vh}
+  .view{display:none; padding:56px 0}
+  .view.active{display:block}
+
+  .hero{padding:32px 0 64px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center}
   .eyebrow{color:var(--signal); font-size:14px; font-weight:600; margin:0 0 14px}
   h1{font-size:44px; line-height:1.1; letter-spacing:-0.01em; margin:0 0 20px; font-weight:700}
   .lede{font-size:18px; line-height:1.6; color:var(--ink-dim); max-width:48ch; margin:0 0 32px}
   .ctas{display:flex; gap:14px; flex-wrap:wrap}
   .btn{
     display:inline-flex; align-items:center; gap:8px; padding:13px 20px; border-radius:10px;
-    font-weight:600; font-size:15px; text-decoration:none; border:1px solid transparent;
+    font-weight:600; font-size:15px; text-decoration:none; border:1px solid transparent; cursor:pointer;
   }
   .btn-solid{background:var(--signal); color:#06241f}
   .btn-ghost{border-color:var(--line); color:var(--ink)}
+  .btn-discord{background:var(--discord-dim); color:var(--discord); border-color:var(--discord)}
+  .btn-paypal{background:var(--paypal-dim); color:var(--paypal); border-color:var(--paypal)}
 
   .diagram{
     background:var(--bg-raised); border:1px solid var(--line); border-radius:16px;
@@ -78,19 +75,29 @@
   }
   .diagram .caption{font-size:12px; color:var(--ink-dim); text-align:center}
 
-  section{padding:56px 0}
   .divider{border:none; border-top:1px solid var(--line); margin:0}
-  h2{font-size:28px; margin:0 0 12px; font-weight:700}
-  h2 + .section-sub{margin:0 0 36px; color:var(--ink-dim); font-size:15px; max-width:60ch}
+  h2{font-size:30px; margin:0 0 12px; font-weight:700}
+  .section-sub{margin:0 0 36px; color:var(--ink-dim); font-size:15px; max-width:60ch}
 
-  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:12px}
   .step{border-top:2px solid var(--signal); padding-top:16px}
   .step.stop{border-top-color:var(--danger)}
   .step .n{font-size:14px; color:var(--ink-dim); margin-bottom:8px}
   .step h3{font-size:17px; margin:0 0 8px}
   .step p{font-size:15px; line-height:1.55; color:var(--ink-dim); margin:0}
 
-  .features{display:grid; grid-template-columns:1fr 1fr; gap:22px 36px}
+  .stopbox{
+    margin-top:28px; border:1px solid var(--line); background:var(--bg-raised); border-radius:14px;
+    padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .stopbox .meta{font-size:14px; color:var(--ink-dim)}
+  .stopbox .file{font-family:ui-monospace,"SF Mono",Consolas,monospace; color:var(--ink); font-weight:600}
+  .stop-btn{
+    border:1px solid var(--danger); color:var(--danger); background:var(--danger-dim);
+    padding:10px 16px; border-radius:9px; font-weight:600; font-size:14px; cursor:pointer;
+  }
+
+  .features{display:grid; grid-template-columns:1fr 1fr; gap:22px 36px; margin-top:12px}
   .feature{display:flex; gap:14px}
   .feature .mark{color:var(--signal); font-size:18px; line-height:1.4}
   .feature h3{font-size:16px; margin:0 0 4px}
@@ -102,17 +109,6 @@
     font-size:13px; padding:8px 14px; border-radius:999px;
   }
 
-  .stopbox{
-    margin-top:28px; border:1px solid var(--line); background:var(--bg-raised); border-radius:14px;
-    padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
-  }
-  .stopbox .meta{font-size:14px; color:var(--ink-dim)}
-  .stopbox .file{font-family:ui-monospace,"SF Mono",Consolas,monospace; color:var(--ink); font-weight:600}
-  .stop-btn{
-    border:1px solid var(--danger); color:var(--danger); background:var(--danger-dim);
-    padding:10px 16px; border-radius:9px; font-weight:600; font-size:14px;
-  }
-
   footer{padding:36px 0 48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px}
   footer p{color:var(--ink-dim); font-size:13px; margin:0}
   footer .flinks{display:flex; gap:20px; font-size:14px}
@@ -120,7 +116,7 @@
   footer a:hover{color:var(--ink)}
 
   @media (max-width:760px){
-    .hero{grid-template-columns:1fr; padding-top:56px}
+    .hero{grid-template-columns:1fr; padding-top:16px}
     h1{font-size:32px}
     .steps{grid-template-columns:1fr}
     .features{grid-template-columns:1fr}
@@ -132,46 +128,64 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#top"><span class="dot"></span>LocalBridge</a>
-      <div class="navlinks">
-        <a href="#how">How it works</a>
-        <a href="#features">Features</a>
+      <a class="brand" href="#home"><span class="dot"></span>LocalBridge</a>
+      <div class="navlinks" id="navlinks">
+        <a href="#home" data-view="home">Home</a>
+        <a href="#how" data-view="how">How it works</a>
+        <a href="#features" data-view="features">Features</a>
+        <a href="https://discord.gg/We6xFMA8uY" class="discord">Discord</a>
+        <a href="https://www.paypal.com/ncp/payment/SRZ3KE9CE7DDY" class="donate">Donate</a>
         <a href="https://github.com/joafine-sudo/LocalBridge">Source</a>
       </div>
     </nav>
   </div>
 </header>
 
-<main class="wrap" id="top">
-  <section class="hero" style="padding-top:88px">
-    <div>
-      <p class="eyebrow">Desktop app · Windows &amp; Linux</p>
-      <h1>Share files with anyone on your network — virtual or physical.</h1>
-      <p class="lede">LocalBridge turns a file on your computer into a link that works for everyone connected to the same network as you — a home Wi-Fi, an office cable, or a virtual network created by tools like AnyDesk, Radmin VPN, Hamachi, or ZeroTier. No cloud upload, no account, no size limit.</p>
-      <div class="ctas">
-        <a class="btn btn-solid" href="https://github.com/joafine-sudo/LocalBridge/releases/tag/localbridge">Download LocalBridge</a>
-        <a class="btn btn-ghost" href="https://github.com/joafine-sudo/LocalBridge">View source code</a>
+<main class="wrap">
+
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Desktop app · Windows &amp; Linux</p>
+        <h1>Share files with anyone on your network — virtual or physical.</h1>
+        <p class="lede">LocalBridge turns a file on your computer into a link that works for everyone connected to the same network as you — a home Wi-Fi, an office cable, or a virtual network created by tools like AnyDesk, Radmin VPN, Hamachi, or ZeroTier. No cloud upload, no account, no size limit.</p>
+        <div class="ctas">
+          <a class="btn btn-solid" href="https://github.com/joafine-sudo/LocalBridge/releases/tag/localbridge">Download LocalBridge</a>
+          <a class="btn btn-ghost" href="https://github.com/joafine-sudo/LocalBridge">View source code</a>
+        </div>
+      </div>
+      <div class="diagram">
+        <svg viewBox="0 0 240 110" fill="none">
+          <rect x="4" y="34" width="42" height="32" rx="5" stroke="var(--ink-dim)" stroke-width="1.5"/>
+          <rect x="11" y="41" width="28" height="18" rx="2" fill="var(--signal-dim)"/>
+          <rect x="66" y="34" width="42" height="32" rx="5" stroke="var(--ink-dim)" stroke-width="1.5"/>
+          <rect x="73" y="41" width="28" height="18" rx="2" fill="var(--signal-dim)"/>
+          <rect x="132" y="34" width="42" height="32" rx="5" stroke="var(--ink-dim)" stroke-width="1.5"/>
+          <rect x="139" y="41" width="28" height="18" rx="2" fill="var(--signal-dim)"/>
+          <rect x="194" y="34" width="42" height="32" rx="5" stroke="var(--ink-dim)" stroke-width="1.5"/>
+          <rect x="201" y="41" width="28" height="18" rx="2" fill="var(--signal-dim)"/>
+          <line x1="46" y1="50" x2="66" y2="50" stroke="var(--signal)" stroke-width="2" stroke-dasharray="4 5"/>
+          <line x1="108" y1="50" x2="132" y2="50" stroke="var(--signal)" stroke-width="2" stroke-dasharray="4 5"/>
+          <line x1="174" y1="50" x2="194" y2="50" stroke="var(--signal)" stroke-width="2" stroke-dasharray="4 5"/>
+          <circle cx="56" cy="50" r="3" fill="var(--signal)"/>
+          <circle cx="120" cy="50" r="3" fill="var(--signal)"/>
+          <circle cx="184" cy="50" r="3" fill="var(--signal)"/>
+          <text x="120" y="20" font-size="9" fill="var(--signal)" text-anchor="middle" font-family="monospace">Fast File Transfer</text>
+        </svg>
+        <span class="url">http://100.64.12.3:8080/local</span>
+        <span class="caption">Reachable by anyone already joined to the same network</span>
       </div>
     </div>
-    <div class="diagram">
-      <svg viewBox="0 0 220 110" fill="none">
-        <rect x="8" y="30" width="54" height="40" rx="6" stroke="var(--ink-dim)" stroke-width="1.5"/>
-        <rect x="18" y="40" width="34" height="20" rx="2" fill="var(--signal-dim)"/>
-        <rect x="158" y="30" width="54" height="40" rx="6" stroke="var(--ink-dim)" stroke-width="1.5"/>
-        <rect x="168" y="40" width="34" height="20" rx="2" fill="var(--signal-dim)"/>
-        <rect x="83" y="14" width="54" height="24" rx="6" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="3 4"/>
-        <text x="110" y="29" font-size="7" fill="var(--signal)" text-anchor="middle" font-family="monospace">virtual net</text>
-        <line x1="62" y1="50" x2="158" y2="50" stroke="var(--signal)" stroke-width="2" stroke-dasharray="5 6"/>
-        <circle cx="110" cy="50" r="4" fill="var(--signal)"/>
-      </svg>
-      <span class="url">http://100.64.12.3:8080/share/abc123</span>
-      <span class="caption">Reachable by anyone already joined to the same network</span>
+
+    <hr class="divider">
+
+    <div style="padding-top:48px">
+      <h2>What LocalBridge is</h2>
+      <p class="section-sub" style="max-width:70ch">LocalBridge is a small desktop app that serves a file straight from your computer to anyone sharing a network with you — a physical LAN, or a virtual network created by a remote-access tool like AnyDesk. No cloud, no account, no size limit. See <a href="#how" data-view="how" style="color:var(--signal)">How it works</a> and <a href="#features" data-view="features" style="color:var(--signal)">Features</a> for details.</p>
     </div>
   </section>
 
-  <hr class="divider">
-
-  <section id="how">
+  <section class="view" id="view-how">
     <h2>How it works</h2>
     <p class="section-sub">LocalBridge doesn't create the network for you — it rides on top of whatever network you and your peers are already sharing, including a virtual one.</p>
     <div class="steps">
@@ -203,9 +217,7 @@
     </div>
   </section>
 
-  <hr class="divider">
-
-  <section id="features">
+  <section class="view" id="view-features">
     <h2>Built to stay out of the way</h2>
     <div class="features">
       <div class="feature"><span class="mark">—</span><div><h3>Works on any shared network</h3><p>Physical LAN or a virtual network from your remote-access tool of choice — LocalBridge doesn't care which, as long as both sides can reach each other.</p></div></div>
@@ -225,6 +237,7 @@
       <span class="chip">Any mesh VPN</span>
     </div>
   </section>
+
 </main>
 
 <footer class="wrap">
@@ -232,8 +245,32 @@
   <div class="flinks">
     <a href="https://github.com/joafine-sudo/LocalBridge/releases/tag/localbridge">Download</a>
     <a href="https://github.com/joafine-sudo/LocalBridge">GitHub</a>
+    <a href="https://discord.gg/We6xFMA8uY">Discord</a>
+    <a href="https://www.paypal.com/ncp/payment/SRZ3KE9CE7DDY">Donate</a>
   </div>
 </footer>
+
+<script>
+(function(){
+  var views = ["home","how","features"];
+  function showView(name){
+    if (views.indexOf(name) === -1) name = "home";
+    views.forEach(function(v){
+      document.getElementById("view-"+v).classList.toggle("active", v === name);
+    });
+    document.querySelectorAll("#navlinks a[data-view]").forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("data-view") === name);
+    });
+    window.scrollTo(0,0);
+  }
+  function currentView(){
+    var h = (location.hash || "").replace("#","");
+    return views.indexOf(h) !== -1 ? h : "home";
+  }
+  window.addEventListener("hashchange", function(){ showView(currentView()); });
+  showView(currentView());
+})();
+</script>
 
 </body>
 </html>
