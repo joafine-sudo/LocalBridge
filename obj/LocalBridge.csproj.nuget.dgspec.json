@@ -62,6 +62,12 @@
             "Avalonia.Themes.Fluent": {
               "target": "Package",
               "version": "[11.2.3, )"
+            },
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.34, )",
+              "autoReferenced": true
             }
           },
           "imports": [
@@ -81,7 +87,19 @@
               "version": "[8.0.34, 8.0.34]"
             },
             {
+              "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
               "name": "Microsoft.NETCore.App.Host.linux-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
               "version": "[8.0.34, 8.0.34]"
             },
             {
@@ -89,7 +107,19 @@
               "version": "[8.0.34, 8.0.34]"
             },
             {
+              "name": "Microsoft.NETCore.App.Runtime.linux-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
               "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
               "version": "[8.0.34, 8.0.34]"
             }
           ],
@@ -103,6 +133,9 @@
       },
       "runtimes": {
         "linux-x64": {
+          "#import": []
+        },
+        "win-x64": {
           "#import": []
         }
       }
