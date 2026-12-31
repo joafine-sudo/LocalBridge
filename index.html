@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>LocalBridge — share files on your LAN</title>
-<meta name="claude:search" content="LocalBridge landing page: a dark, network-themed site explaining a desktop app that shares files over a local network via a generated link. Shows how it works in three steps, lists features, and links to the GitHub release download and source code. Resembles an open-source developer tool homepage.">
+<title>LocalBridge — share files over any shared network</title>
+<meta name="claude:search" content="LocalBridge landing page: a dark, network-themed site explaining a desktop app that shares files over any network its users are connected to together, including virtual networks created by remote-access tools like AnyDesk or VPN mesh tools. Shows how it works in steps, lists features including a per-file Stop sharing control, and links to the GitHub release download and source code. Resembles an open-source developer tool homepage.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><text y=%2213%22 font-size=%2214%22>🔗</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,24 +12,24 @@
 <style>
   :root{
     --bg:#0b1220; --bg-raised:#111b2e; --ink:#e9edf4; --ink-dim:#9aa7bd;
-    --line:#223050; --signal:#5eead4; --signal-dim:#1f3b38;
+    --line:#223050; --signal:#5eead4; --signal-dim:#1f3b38; --danger:#f87171; --danger-dim:#3b1f22;
     color-scheme: dark;
   }
   :root:not([data-theme="dark"]){
     --bg:#f6f7fb; --bg-raised:#ffffff; --ink:#101826; --ink-dim:#56627a;
-    --line:#dde3ee; --signal:#0f9c8c; --signal-dim:#e3f8f4;
+    --line:#dde3ee; --signal:#0f9c8c; --signal-dim:#e3f8f4; --danger:#d6453d; --danger-dim:#fbe9e8;
     color-scheme: light;
   }
   @media (prefers-color-scheme: light){
     :root:not([data-theme="dark"]):not([data-theme="light"]){
       --bg:#f6f7fb; --bg-raised:#ffffff; --ink:#101826; --ink-dim:#56627a;
-      --line:#dde3ee; --signal:#0f9c8c; --signal-dim:#e3f8f4;
+      --line:#dde3ee; --signal:#0f9c8c; --signal-dim:#e3f8f4; --danger:#d6453d; --danger-dim:#fbe9e8;
       color-scheme: light;
     }
   }
   :root[data-theme="dark"]{
     --bg:#0b1220; --bg-raised:#111b2e; --ink:#e9edf4; --ink-dim:#9aa7bd;
-    --line:#223050; --signal:#5eead4; --signal-dim:#1f3b38;
+    --line:#223050; --signal:#5eead4; --signal-dim:#1f3b38; --danger:#f87171; --danger-dim:#3b1f22;
     color-scheme: dark;
   }
   *{box-sizing:border-box}
@@ -57,8 +57,8 @@
 
   .hero{padding:88px 0 64px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center}
   .eyebrow{color:var(--signal); font-size:14px; font-weight:600; margin:0 0 14px}
-  h1{font-size:46px; line-height:1.08; letter-spacing:-0.01em; margin:0 0 20px; font-weight:700}
-  .lede{font-size:18px; line-height:1.6; color:var(--ink-dim); max-width:46ch; margin:0 0 32px}
+  h1{font-size:44px; line-height:1.1; letter-spacing:-0.01em; margin:0 0 20px; font-weight:700}
+  .lede{font-size:18px; line-height:1.6; color:var(--ink-dim); max-width:48ch; margin:0 0 32px}
   .ctas{display:flex; gap:14px; flex-wrap:wrap}
   .btn{
     display:inline-flex; align-items:center; gap:8px; padding:13px 20px; border-radius:10px;
@@ -76,13 +76,16 @@
     font-family:ui-monospace,"SF Mono",Consolas,monospace; font-size:13px; color:var(--signal);
     background:var(--signal-dim); padding:7px 12px; border-radius:7px; overflow-wrap:anywhere;
   }
+  .diagram .caption{font-size:12px; color:var(--ink-dim); text-align:center}
 
   section{padding:56px 0}
   .divider{border:none; border-top:1px solid var(--line); margin:0}
-  h2{font-size:28px; margin:0 0 36px; font-weight:700}
+  h2{font-size:28px; margin:0 0 12px; font-weight:700}
+  h2 + .section-sub{margin:0 0 36px; color:var(--ink-dim); font-size:15px; max-width:60ch}
 
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:28px}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
   .step{border-top:2px solid var(--signal); padding-top:16px}
+  .step.stop{border-top-color:var(--danger)}
   .step .n{font-size:14px; color:var(--ink-dim); margin-bottom:8px}
   .step h3{font-size:17px; margin:0 0 8px}
   .step p{font-size:15px; line-height:1.55; color:var(--ink-dim); margin:0}
@@ -93,6 +96,23 @@
   .feature h3{font-size:16px; margin:0 0 4px}
   .feature p{font-size:14px; color:var(--ink-dim); line-height:1.5; margin:0}
 
+  .networks{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
+  .chip{
+    border:1px solid var(--line); background:var(--bg-raised); color:var(--ink-dim);
+    font-size:13px; padding:8px 14px; border-radius:999px;
+  }
+
+  .stopbox{
+    margin-top:28px; border:1px solid var(--line); background:var(--bg-raised); border-radius:14px;
+    padding:20px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .stopbox .meta{font-size:14px; color:var(--ink-dim)}
+  .stopbox .file{font-family:ui-monospace,"SF Mono",Consolas,monospace; color:var(--ink); font-weight:600}
+  .stop-btn{
+    border:1px solid var(--danger); color:var(--danger); background:var(--danger-dim);
+    padding:10px 16px; border-radius:9px; font-weight:600; font-size:14px;
+  }
+
   footer{padding:36px 0 48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px}
   footer p{color:var(--ink-dim); font-size:13px; margin:0}
   footer .flinks{display:flex; gap:20px; font-size:14px}
@@ -101,7 +121,7 @@
 
   @media (max-width:760px){
     .hero{grid-template-columns:1fr; padding-top:56px}
-    h1{font-size:34px}
+    h1{font-size:32px}
     .steps{grid-template-columns:1fr}
     .features{grid-template-columns:1fr}
   }
@@ -126,8 +146,8 @@
   <section class="hero" style="padding-top:88px">
     <div>
       <p class="eyebrow">Desktop app · Windows &amp; Linux</p>
-      <h1>Send a file to the next room without leaving your network.</h1>
-      <p class="lede">LocalBridge turns any file on your computer into a link that works for every device on the same Wi-Fi or cable — no cloud upload, no account, no size limit.</p>
+      <h1>Share files with anyone on your network — virtual or physical.</h1>
+      <p class="lede">LocalBridge turns a file on your computer into a link that works for everyone connected to the same network as you — a home Wi-Fi, an office cable, or a virtual network created by tools like AnyDesk, Radmin VPN, Hamachi, or ZeroTier. No cloud upload, no account, no size limit.</p>
       <div class="ctas">
         <a class="btn btn-solid" href="https://github.com/joafine-sudo/LocalBridge/releases/tag/localbridge">Download LocalBridge</a>
         <a class="btn btn-ghost" href="https://github.com/joafine-sudo/LocalBridge">View source code</a>
@@ -139,10 +159,13 @@
         <rect x="18" y="40" width="34" height="20" rx="2" fill="var(--signal-dim)"/>
         <rect x="158" y="30" width="54" height="40" rx="6" stroke="var(--ink-dim)" stroke-width="1.5"/>
         <rect x="168" y="40" width="34" height="20" rx="2" fill="var(--signal-dim)"/>
+        <rect x="83" y="14" width="54" height="24" rx="6" stroke="var(--signal)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <text x="110" y="29" font-size="7" fill="var(--signal)" text-anchor="middle" font-family="monospace">virtual net</text>
         <line x1="62" y1="50" x2="158" y2="50" stroke="var(--signal)" stroke-width="2" stroke-dasharray="5 6"/>
         <circle cx="110" cy="50" r="4" fill="var(--signal)"/>
       </svg>
-      <span class="url">http://127.0.0.1:8080/local</span>
+      <span class="url">http://100.64.12.3:8080/share/abc123</span>
+      <span class="caption">Reachable by anyone already joined to the same network</span>
     </div>
   </section>
 
@@ -150,22 +173,33 @@
 
   <section id="how">
     <h2>How it works</h2>
+    <p class="section-sub">LocalBridge doesn't create the network for you — it rides on top of whatever network you and your peers are already sharing, including a virtual one.</p>
     <div class="steps">
       <div class="step">
         <p class="n">01</p>
-        <h3>Choose a file</h3>
-        <p>Pick anything on your computer. LocalBridge reads it, it never copies it anywhere else.</p>
+        <h3>Join a shared network</h3>
+        <p>Be on the same Wi-Fi/LAN, or connect through AnyDesk, Radmin VPN, Hamachi, ZeroTier, or any similar tool that puts everyone on one virtual network.</p>
       </div>
       <div class="step">
         <p class="n">02</p>
-        <h3>Share the link</h3>
-        <p>A local address is generated instantly. Copy it, text it, or scan it on the next device.</p>
+        <h3>Pick a file</h3>
+        <p>Open LocalBridge and choose a file. It's read straight from your disk and served to that network only.</p>
       </div>
       <div class="step">
         <p class="n">03</p>
-        <h3>They download it</h3>
-        <p>Opening the link starts the transfer right away — no page, no wait, no sign-in.</p>
+        <h3>Share the link</h3>
+        <p>Copy the generated link and send it however you like. Anyone on the same network can open it and download instantly.</p>
       </div>
+      <div class="step stop">
+        <p class="n">04</p>
+        <h3>Stop sharing anytime</h3>
+        <p>Click <strong>Stop sharing</strong> next to the file and the link goes dead immediately — no one can use it again.</p>
+      </div>
+    </div>
+
+    <div class="stopbox">
+      <div class="meta">Currently sharing: <span class="file">vacation-photos.zip</span></div>
+      <button class="stop-btn">■ Stop sharing</button>
     </div>
   </section>
 
@@ -174,16 +208,27 @@
   <section id="features">
     <h2>Built to stay out of the way</h2>
     <div class="features">
-      <div class="feature"><span class="mark">—</span><div><h3>Nothing leaves your network</h3><p>Files are served directly from your machine over LAN. There's no server in between.</p></div></div>
+      <div class="feature"><span class="mark">—</span><div><h3>Works on any shared network</h3><p>Physical LAN or a virtual network from your remote-access tool of choice — LocalBridge doesn't care which, as long as both sides can reach each other.</p></div></div>
+      <div class="feature"><span class="mark">—</span><div><h3>Nothing leaves that network</h3><p>Files are served directly from your machine to the shared network. There's no outside server in between.</p></div></div>
+      <div class="feature"><span class="mark">—</span><div><h3>One click to stop</h3><p>Every active share has its own Stop sharing control. Turn it off and the link stops working right away.</p></div></div>
       <div class="feature"><span class="mark">—</span><div><h3>No install, no runtime</h3><p>Each release is a single self-contained executable for Windows and Linux.</p></div></div>
-      <div class="feature"><span class="mark">—</span><div><h3>No accounts, no limits</h3><p>No sign-up, no file size cap, no expiring links while the app stays open.</p></div></div>
+      <div class="feature"><span class="mark">—</span><div><h3>No accounts, no limits</h3><p>No sign-up, no file size cap — links work as long as you keep sharing and the app stays open.</p></div></div>
       <div class="feature"><span class="mark">—</span><div><h3>Open source</h3><p>Built with C#, .NET 8 and Avalonia UI. Read the code, fork it, change it.</p></div></div>
+    </div>
+
+    <div class="networks">
+      <span class="chip">Home / office Wi-Fi</span>
+      <span class="chip">AnyDesk virtual network</span>
+      <span class="chip">Radmin VPN</span>
+      <span class="chip">Hamachi</span>
+      <span class="chip">ZeroTier</span>
+      <span class="chip">Any mesh VPN</span>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>LocalBridge — local file sharing, nothing else.</p>
+  <p>LocalBridge — file sharing over whatever network you're already on.</p>
   <div class="flinks">
     <a href="https://github.com/joafine-sudo/LocalBridge/releases/tag/localbridge">Download</a>
     <a href="https://github.com/joafine-sudo/LocalBridge">GitHub</a>
