@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18"><meta name="description" content="Understand LocalBridge network access, HTTP transport and encryption boundaries."><title>Security · LocalBridge</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="logo">↔</span>LocalBridge</a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false" onclick="const n=document.querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+<nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="networks.html">Networks</a><a href="security.html" aria-current="page">Security</a><a href="downloads.html">Download</a></nav></div></header>
+
+<main><section class="hero"><div class="wrap"><div class="breadcrumb">Home / Security</div><div class="eyebrow">Access and privacy</div><h1>Understand where your <span>file travels.</span></h1><p class="lead">LocalBridge serves the selected file from the host computer to devices that can reach its sharing endpoint. Network reachability and encryption are separate security properties.</p></div></section>
+<section class="section"><div class="wrap"><div class="grid two">
+<article class="card"><div class="icon">⌁</div><h3>Network transport</h3><p>The transfer travels over the network path between the receiving device and the host computer. This may be a local Wi-Fi/LAN path or a virtual network path.</p></article>
+<article class="card"><div class="icon">◈</div><h3>Network access control</h3><p>Who can connect depends on network membership, routing, firewall rules and the application's own access checks.</p></article>
+<article class="card"><div class="icon">⏻</div><h3>Stop the active share</h3><p>Use <strong>Stop Sharing</strong> to stop the current session. A stopped endpoint should no longer serve the file at that active route.</p></article>
+<article class="card"><div class="icon">↻</div><h3>Share again when needed</h3><p>Start another session from the application. The address and session behaviour depend on the implementation currently in the app.</p></article>
+</div>
+<div class="section-head" style="margin-top:42px"><h2>HTTP, VPN encryption and end-to-end encryption.</h2><p>These terms describe different layers and should not be presented as interchangeable.</p></div>
+<div class="steps">
+<article class="step"><div class="num">01</div><div><h3>HTTP endpoint</h3><p>The current address format is <code>http://IP:PORT/local</code>. Plain HTTP does not itself encrypt the application data in transit.</p></div></article>
+<article class="step"><div class="num">02</div><div><h3>Virtual network protection</h3><p>Some virtual networking products encrypt traffic inside their network tunnel. That protection depends on the product and configuration; it is not proof that LocalBridge implements end-to-end encryption.</p></div></article>
+<article class="step"><div class="num">03</div><div><h3>Application-level encryption</h3><p>End-to-end encryption would require a verified application design in which the file is encrypted by the sender and only the intended recipient can decrypt it. Do not claim this unless the source code implements and validates it.</p></div></article>
+</div>
+<div class="notice"><strong>Practical note:</strong> Share files only on networks and with recipients you trust. Before exposing the service to a broader network, review the application's authentication, listening interface, firewall behaviour and transport security.</div>
+</div></section></main>
+<footer><div class="wrap foot"><strong>LocalBridge</strong><span>Direct file sharing over reachable networks.</span><span>© 2027 LocalBridge</span></div></footer>
+</body></html>

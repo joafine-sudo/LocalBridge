@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18"><meta name="description" content="Learn how to start, access and stop a LocalBridge file-sharing session."><title>How it works · LocalBridge</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="logo">↔</span>LocalBridge</a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false" onclick="const n=document.querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+<nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="networks.html">Networks</a><a href="security.html">Security</a><a href="downloads.html">Download</a></nav></div></header>
+
+<main><section class="hero"><div class="wrap"><div class="breadcrumb">Home / How it works</div><div class="eyebrow">The sharing process</div><h1>From selected file to <span>shared link.</span></h1><p class="lead">LocalBridge runs on the computer that hosts the file. Other devices use the route provided by the application to access the active share.</p></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><h2>Five steps to share a file.</h2><p>Keep the host computer and sharing session active until the recipient has finished.</p></div><div class="steps">
+<article class="step"><div class="num">01</div><div><h3>Connect your devices</h3><p>Connect devices to the same reachable Wi-Fi/LAN, or connect participating computers through a compatible virtual network.</p></div></article>
+<article class="step"><div class="num">02</div><div><h3>Select a file</h3><p>Open LocalBridge on the host computer and choose the file you want to make available.</p></div></article>
+<article class="step"><div class="num">03</div><div><h3>Start Sharing</h3><p>Start the sharing session. The application displays an address containing the host IP, port and the required <code>/local</code> route.</p></div></article>
+<article class="step"><div class="num">04</div><div><h3>Open the shared address</h3><p>On another device, enter the complete address in a compatible browser. The device must be able to reach the host computer over the network.</p></div></article>
+<article class="step"><div class="num">05</div><div><h3>Stop Sharing</h3><p>When finished, select <strong>Stop Sharing</strong> in LocalBridge. The active endpoint should stop serving the shared file. Start a new session when you want to share again.</p></div></article>
+</div>
+<div class="card" style="margin-top:22px"><div class="kicker">Current address format</div><code class="code">http://IP:PORT/local</code><p>The <code>/local</code> path is part of the current route. Opening only <code>http://IP:PORT</code> is not the same request and may return an error or no page.</p></div>
+</div></section></main>
+<footer><div class="wrap foot"><strong>LocalBridge</strong><span>Direct file sharing over reachable networks.</span><span>© 2027 LocalBridge</span></div></footer>
+</body></html>

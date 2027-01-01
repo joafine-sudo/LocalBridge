@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18"><meta name="description" content="Understand local Wi-Fi, LAN and virtual network access for LocalBridge."><title>Networks · LocalBridge</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="logo">↔</span>LocalBridge</a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false" onclick="const n=document.querySelector('.links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+<nav class="links" aria-label="Main navigation"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="networks.html" aria-current="page">Networks</a><a href="security.html">Security</a><a href="downloads.html">Download</a></nav></div></header>
+
+<main><section class="hero"><div class="wrap"><div class="breadcrumb">Home / Networks</div><div class="eyebrow">Connectivity</div><h1>Share over a network that <span>can reach your PC.</span></h1><p class="lead">LocalBridge provides the file-sharing endpoint. Your Wi-Fi, LAN or virtual networking software provides the path between devices.</p></div></section>
+<section class="section"><div class="wrap"><div class="grid two">
+<article class="card"><span class="pill">Home network</span><h2>Wi-Fi or Ethernet LAN</h2><p>Connect the host and receiving device to the same home network. If the router permits device-to-device communication, open the LocalBridge address on the receiving device.</p></article>
+<article class="card"><span class="pill">Remote computers</span><h2>Virtual network</h2><p>A virtual networking product may create a private IP path between computers in different locations. Each participating computer needs the appropriate client and network access.</p></article>
+</div><div class="section-head" style="margin-top:42px"><h2>What must be true?</h2></div><div class="steps">
+<article class="step"><div class="num">✓</div><div><h3>The host is reachable</h3><p>The receiving device can route traffic to the host computer's relevant IP address.</p></div></article>
+<article class="step"><div class="num">✓</div><div><h3>The port is accessible</h3><p>The host firewall and network rules allow the application’s listening port.</p></div></article>
+<article class="step"><div class="num">✓</div><div><h3>The share is active</h3><p>LocalBridge is running and the selected file is still being shared.</p></div></article>
+</div><div class="notice"><strong>Important distinction:</strong> Remote desktop tools and virtual private networking tools are not interchangeable. A remote desktop session does not automatically give another device direct IP connectivity to the LocalBridge host. Check the networking mode supported by the tool you use.</div>
+</div></section></main>
+<footer><div class="wrap foot"><strong>LocalBridge</strong><span>Direct file sharing over reachable networks.</span><span>© 2027 LocalBridge</span></div></footer>
+</body></html>
